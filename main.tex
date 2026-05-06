@@ -1,0 +1,175 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{helvet} % Sans-serif clean
+
+\usetheme{Madrid}
+
+% Optional: Uncomment to show notes on second screen
+% \usepackage{pgfpages}
+% \setbeameroption{show notes on second screen=right}
+
+% Define a dark color for the background
+\definecolor{darkbg}{RGB}{30,30,30}
+\definecolor{darkblock}{RGB}{45,45,45}
+\definecolor{highlight}{RGB}{100,150,250}
+
+\setbeamercolor{structure}{fg=highlight}
+\setbeamercolor{background canvas}{bg=darkbg}
+\setbeamercolor{normal text}{fg=white}\usebeamercolor*{normal text}
+
+% Set title and frametitle colors explicitly
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{subtitle}{fg=white}
+\setbeamercolor{author}{fg=white}
+\setbeamercolor{institute}{fg=white}
+\setbeamercolor{date}{fg=white}
+\setbeamercolor{frametitle}{fg=white,bg=darkblock}
+\setbeamercolor{framesubtitle}{fg=white}
+
+% Block colors
+\setbeamercolor{block title}{bg=darkblock,fg=highlight}
+\setbeamercolor{block body}{bg=darkbg!80!black,fg=white}
+
+% Alert block colors
+\setbeamercolor{block title alerted}{bg=darkblock,fg=red!80!white}
+\setbeamercolor{block body alerted}{bg=darkbg!80!black,fg=white}
+
+% Example block colors
+\setbeamercolor{block title example}{bg=darkblock,fg=green!80!white}
+\setbeamercolor{block body example}{bg=darkbg!80!black,fg=white}
+
+\setbeamercolor{item}{fg=highlight}
+\setbeamertemplate{itemize items}[circle]
+
+% Add logos to the top right and bottom left
+\addtobeamertemplate{frametitle}{}{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north east, yshift=0.05cm, xshift=-0.2cm] at (current page.north east) {%
+    \includegraphics[height=0.7cm]{logos/ai-sweden-logo-yellow.png}\hspace{0.2cm}%
+    \includegraphics[height=0.7cm]{logos/oellm-logo-dark-textless-with-bg.png}%
+};
+\end{tikzpicture}}
+
+\addtobeamertemplate{footline}{}{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=south west, yshift=0.5cm, xshift=0.1cm] at (current page.south west) {%
+    \includegraphics[height=0.5cm]{logos/oellm-logo-dark-with-bg.png}\hspace{0.2cm}%
+    \raisebox{0.15cm}{\tiny Co-funded by the European Union}
+};
+\end{tikzpicture}}
+
+\title{OpenEuroLLM: Heavy Weights, No Secrets}
+\subtitle{Building Europe's Open Foundation Models}
+\author{Jonas Lind (PhD)}
+\institute{Head of Research NLU, AI Sweden}
+\date{\today}
+
+\titlegraphic{
+    \vspace{1cm}
+    \includegraphics[height=1.0cm]{logos/oellm-logo-dark-with-bg.png}\hspace{0.5cm}
+    \includegraphics[height=1.0cm]{logos/ai-sweden-logo-yellow.png}
+}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}
+    \frametitle{The Mission: OpenEuroLLM}
+    \framesubtitle{Digital Sovereignty \& Transparent AI}
+    \begin{itemize}[<+->]
+        \item \textcolor{highlight}{\textbf{Verifiable Openness:}} Sharing the full pipeline---recipes, code, and rigorous evals.
+        \item \textcolor{highlight}{\textbf{Open Data \& Models:}} We have already trained and released hundreds of intermediate models, alongside critical datasets and metadata annotation tools like Propella.
+        \item \textcolor{highlight}{\textbf{Regulatory Alignment:}} Architected for EU compliance from the ground up.
+        \item \textcolor{highlight}{\textbf{Linguistic Equity:}} Supporting 37+ European language variations beyond English.
+    \end{itemize}
+    \note{Emphasize that we share datasets and models too, not just the code. We have already built and released hundreds of models during our scaling experiments.}
+\end{frame}
+
+\begin{frame}
+    \frametitle{The Consortium}
+    \framesubtitle{20 Elite Partners Across 9 European Countries}
+    % PM NOTE: Replace the "example-logo.png" with the exact filenames from your /Partners-logos/ folder. 
+    % Adjust the width=\linewidth if some logos appear too large or small.
+    \begin{columns}
+        \begin{column}{0.22\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,height=1cm,keepaspectratio]{Partners-logos/AI-Sweden-logos/1aa6b21d-742c-4ec8-abee-8da6cb2948f5.png}\\ \vspace{0.4cm}
+            \includegraphics[width=\linewidth,height=1cm,keepaspectratio]{Partners-logos/BSC-logos/BSC-white-large.png}\\ \vspace{0.4cm}
+            \includegraphics[width=\linewidth,height=1cm,keepaspectratio]{Partners-logos/CSC_2012_LOGOS/CSC_2012_LOGO.png}\\ \vspace{0.4cm}
+            \includegraphics[width=\linewidth,height=1cm,keepaspectratio]{Partners-logos/ELLIS-LOGOS/ellis-logo_horizontal_white_2023-TUEBINGEN-2500.png}
+        \end{column}
+        \begin{column}{0.22\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,height=1cm,keepaspectratio]{Partners-logos/SILO-logos/242919109-A_AMD_Silo_AI_Lockup_RGB_Wht.png}\\ \vspace{0.4cm}
+            \includegraphics[width=\linewidth,height=1cm,keepaspectratio]{Partners-logos/aleph-alpha-logos/aleph_alpha_v_w_RGB.png}\\ \vspace{0.4cm}
+            \includegraphics[width=\linewidth,height=1cm,keepaspectratio]{Partners-logos/eberhardkarlsuniversitat/Logo_UT.png}\\ \vspace{0.4cm}
+            \includegraphics[width=\linewidth,height=1cm,keepaspectratio]{Partners-logos/ellamind-logos/ellamind_skyblue.png}
+        \end{column}
+        \begin{column}{0.22\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,height=1cm,keepaspectratio]{Partners-logos/iais_Logos/16_iais_white.png}\\ \vspace{0.4cm}
+            \includegraphics[width=\linewidth,height=1cm,keepaspectratio]{"Partners-logos/ALT-EDIC Official logo.png"}\\ \vspace{0.4cm}
+            \includegraphics[width=\linewidth,height=1cm,keepaspectratio]{Partners-logos/SURF-logo.png}\\ \vspace{0.4cm}
+            \includegraphics[width=\linewidth,height=1cm,keepaspectratio]{Partners-logos/university-oslo-logo.png}
+        \end{column}
+        \begin{column}{0.22\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,height=1cm,keepaspectratio]{Partners-logos/university-helsinki-logo.png}\\ \vspace{0.4cm}
+            \includegraphics[width=\linewidth,height=1cm,keepaspectratio]{Partners-logos/university-turku-logo.png}\\ \vspace{0.4cm}
+            \includegraphics[width=\linewidth,height=1cm,keepaspectratio]{Partners-logos/Charles-univertiy-logo-square-EN.jpg}\\ \vspace{0.4cm}
+            \includegraphics[width=\linewidth,height=1cm,keepaspectratio]{Partners-logos/prompsit.png}
+        \end{column}
+    \end{columns}
+    \note{Mention the scope of the consortium: coordinated by Charles University, co-led by Silo AI, uniting the best minds and compute centers in Europe.}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Exascale Compute Horizons}
+    \framesubtitle{Harnessing the EuroHPC Network}
+    \begin{columns}
+        \begin{column}{0.65\textwidth}
+            \begin{itemize}[<+->]
+                \item \textcolor{highlight}{\textbf{Strategic Allocation:}} Massive reservation of EuroHPC's total capacity.
+                \item \textcolor{highlight}{\textbf{LUMI (FI):}} Thousands of AMD MI250X GPUs.
+                \item \textcolor{highlight}{\textbf{Leonardo (IT) \& MN5 (ES):}} Massive NVIDIA partitions for hybrid training agility.
+                \item \textcolor{highlight}{\textbf{JUPITER (DE):}} Preparing for Exascale Flagship runs ($\sim$24,000 GH200s).
+                \item \textcolor{highlight}{\textbf{Hardware-Agnostic Setup:}} Standardized software (Megatron, Olmo-core) lets us seamlessly jump training jobs between AMD and NVIDIA clusters.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \includegraphics[width=\textwidth]{images/4_ziggurat.png}
+        \end{column}
+    \end{columns}
+    \note{Make sure to land the point about hardware agnosticism and the strategic compute allocation. Jumping seamlessly between AMD and NVIDIA gives us unmatched resilience.}
+\end{frame}
+
+
+
+\begin{frame}
+    \frametitle{Conclusion}
+    \framesubtitle{Join the Open Ecosystem}
+    \begin{columns}
+        \begin{column}{0.62\textwidth}
+            \begin{itemize}
+                \item \textbf{Next Milestone:} 8B Production Model (Q2 2026)
+                \item \textbf{The Horizon:} Exascale Flagship Models (Targeting 70B to 100B+ parameters) (Q4)
+                \item \textbf{Follow the Project:} Stay updated via openeurollm.eu and access our repos, evals, and open data.
+                \vspace{0.5cm}
+                \item \textbf{Thank You!}
+                \item \textbf{Contact:} jonas.lind@ai.se
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.35\textwidth}
+            \includegraphics[width=\textwidth]{images/1_coop.png}
+        \end{column}
+    \end{columns}
+    \note{End on a high note. Share where they can find more information.}
+\end{frame}
+
+\end{document}

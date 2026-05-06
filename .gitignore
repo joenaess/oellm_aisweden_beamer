@@ -1,0 +1,20 @@
+# LaTeX Auxiliary Files
+*.aux
+*.bbl
+*.blg
+*.fls
+*.log
+*.out
+*.snm
+*.toc
+*.nav
+*.vrb
+*.fdb_latexmk
+*.synctex.gz
+
+# Ignore all compiled PDFs to keep the repo clean
+*.pdf
+
+# OS specific files
+.DS_Store
+Thumbs.db
